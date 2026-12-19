@@ -1,8 +1,8 @@
 # Alam Sutera Vegetation & Built-up Change Analysis (2018–2023)
 
-A Google Earth Engine (GEE) and Python project analyzing vegetation dynamics and built-up area expansion around **Alam Sutera, Tangerang / South Tangerang, Indonesia** between 2018 and 2023 using Landsat 8 and Landsat 9 imagery.
+A Google Earth Engine (GEE) and Python project analyzing vegetation dynamics and built-up area expansion around Alam Sutera, Tangerang / South Tangerang, Indonesia between 2018 and 2023 using Landsat 8 and Landsat 9 imagery.
 
-Originally completed as an undergraduate *Geographical Information Systems* coursework project at Bina Nusantara University (2025/2026), this repository contains the refactored **v2 pipeline** with proper Collection 2 radiometric scaling, cloud and water masking, raw float32 GeoTIFF exports, and validated correlation analysis.
+Final Project - Geographical Information.
 
 ---
 
@@ -52,13 +52,22 @@ Originally completed as an undergraduate *Geographical Information Systems* cour
 ```
 
 ### Spectral Indices
-- **NDVI (Normalized Difference Vegetation Index)** measures vegetation density and health using Near-Infrared (NIR, strongly reflected by healthy leaves) and Red light (absorbed by chlorophyll):
-  $$\text{NDVI} = \frac{\text{NIR} - \text{Red}}{\text{NIR} + \text{Red}} = \frac{\text{SR\_B5} - \text{SR\_B4}}{\text{SR\_B5} + \text{SR\_B4}}$$
-  Values range from `-1` to `1`: `> 0.5` indicates dense vegetation, `0.2–0.5` moderate vegetation, `0–0.2` sparse vegetation or built-up surfaces, and `< 0` water or non-vegetated surfaces.
 
-- **NDBI (Normalized Difference Built-up Index)** highlights built-up areas such as buildings, roads, and commercial zones by comparing Short-Wave Infrared (SWIR, high on built structures) against NIR:
-  $$\text{NDBI} = \frac{\text{SWIR} - \text{NIR}}{\text{SWIR} + \text{NIR}} = \frac{\text{SR\_B6} - \text{SR\_B5}}{\text{SR\_B6} + \text{SR\_B5}}$$
-  Positive values generally represent built-up surfaces, while negative values indicate vegetation or water.
+- **NDVI (Normalized Difference Vegetation Index)** measures vegetation density and health using Near-Infrared (NIR, strongly reflected by healthy leaves) and Red light (absorbed by chlorophyll).
+
+$$
+\mathrm{NDVI} = \frac{\mathrm{NIR} - \mathrm{Red}}{\mathrm{NIR} + \mathrm{Red}} = \frac{\mathrm{SR\ B5} - \mathrm{SR\ B4}}{\mathrm{SR\ B5} + \mathrm{SR\ B4}}
+$$
+
+Values range from `-1` to `1`: `> 0.5` indicates dense vegetation, `0.2–0.5` moderate vegetation, `0–0.2` sparse vegetation or built-up surfaces, and `< 0` water or non-vegetated surfaces.
+
+- **NDBI (Normalized Difference Built-up Index)** highlights built-up areas such as buildings, roads, and commercial zones by comparing Short-Wave Infrared (SWIR, high on built structures) against NIR.
+
+$$
+\mathrm{NDBI} = \frac{\mathrm{SWIR} - \mathrm{NIR}}{\mathrm{SWIR} + \mathrm{NIR}} = \frac{\mathrm{SR\ B6} - \mathrm{SR\ B5}}{\mathrm{SR\ B6} + \mathrm{SR\ B5}}
+$$
+
+Positive values generally represent built-up surfaces, while negative values indicate vegetation or water.
 
 - **Change Detection:** Combines *image differencing* (`NDVI_2023 − NDVI_2018` and `NDBI_2023 − NDBI_2018`) with *thresholding* (`ΔNDVI < −0.2` for vegetation loss, `ΔNDVI > 0.2` for gain). Water bodies are masked via `QA_PIXEL` bit 7 to avoid false-positive built-up detections along rivers and ponds.
 
@@ -100,13 +109,13 @@ Cross-checking the vectorized vegetation change polygons (`outputs/maps.png`) ag
 
 ## Visual Outputs
 
-### 1. NDVI & NDBI Comparison (2018 vs. 2023)
+### 1. NDVI & NDBI Comparison (2018 vs 2023)
 ![NDVI and NDBI Comparison](outputs/ndvi_ndbi_comparison.png)
 
-### 2. Change Detection Maps (ΔNDVI & ΔNDBI)
+### 2. Change Detection Maps (NDVI & NDBI)
 ![Change Detection Maps](outputs/change_detection.png)
 
-### 3. NDVI vs. NDBI Correlation (Raw Float Values)
+### 3. NDVI vs. NDBI Correlation
 ![NDVI vs NDBI Correlation](outputs/correlation.png)
 
 ### 4. Vectorized Vegetation Gain & Loss Overlay (Esri Satellite Basemap)
